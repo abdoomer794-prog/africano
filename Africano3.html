@@ -1,0 +1,1457 @@
+<!DOCTYPE html><div id="welcomeSurprise" style="position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#111,#660022,#001155);z-index:9999;text-align:center;color:white;overflow:hidden;padding:20px;box-sizing:border-box">
+  <canvas id="fireworks" style="position:absolute;top:0;left:0;width:100%;height:100%"></canvas>
+  <div id="flowersFall" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none"></div>
+
+  <div style="position:relative;z-index:2;overflow:auto;height:100%">
+    <h1 style="font-size:45px">🎆🎁🎆</h1>
+    <h1>Welcome to Africano!</h1>
+    <h1>እንኳን ወደ አፍሪካኖ በደህና መጣህ!</h1>
+    <h2>Samira 💖 Sisay 💪 Ayoub ⭐</h2>
+    <p style="font-size:20px">ሳሚራ 💖 ሲሳይ 💪 አዩብ ⭐</p>
+
+    <div style="background:rgba(255,255,255,0.95);color:#222;border-radius:25px;padding:25px;margin:20px">
+      <h2 style="color:#ff0055">💌 A Surprise For You | ስጦታ ለአንተ</h2>
+      <p style="font-size:21px">This program was made with love for you ❤️</p>
+      <p style="font-size:21px">ይህ ፕሮግራም በፍቅር ለአንተ ተሠርቷል ❤️</p>
+      <h3>🌹 Samira, you are the rose | ሳሚራ፣ አንቺ ጽጌረዳ ነሽ</h3>
+      <h3>💪 Sisay, you are the strength | ሲሳይ፣ አንተ ኃይል ነህ</h3>
+      <h3>⭐ Ayoub, you are the star | አዩብ፣ አንተ ኮከብ ነህ</h3>
+      <h2>From Abdelqader Omar ❤️</h2>
+      <h2>ከአብዱልቃድር ኡመር ❤️</h2>
+    </div>
+
+    <button onclick="closeSurprise2()" style="background:#ffd700;color:#111;border:none;padding:18px 40px;border-radius:20px;font-size:22px;cursor:pointer;margin-bottom:30px">🎮 Start Africano | አፍሪካኖን ጀምር</button>
+  </div>
+</div>
+
+<style>
+@keyframes fallDown{0%{transform:translateY(-60px) rotate(0deg)}100%{transform:translateY(110vh) rotate(360deg)}}
+.falling{position:absolute;top:-60px;animation:fallDown linear infinite}
+</style>
+
+<script>
+function closeSurprise2(){
+  document.getElementById('welcomeSurprise').style.display='none';
+  clearInterval(fwTimer);
+}
+let ff=document.getElementById('flowersFall');
+let icons=['🌹','🌸','🌺','🦋','⭐','🎉','💖','🌷'];
+for(let i=0;i<40;i++){
+  let s=document.createElement('span');
+  s.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+  s.className='falling';
+  s.style.left=Math.random()*100+'%';
+  s.style.fontSize=(22+Math.random()*28)+'px';
+  s.style.animationDuration=(3+Math.random()*4)+'s';
+  s.style.animationDelay=(Math.random()*4)+'s';
+  ff.appendChild(s);
+}
+let cv=document.getElementById('fireworks'), ctx=cv.getContext('2d');
+cv.width=innerWidth; cv.height=innerHeight;
+let parts=[];
+function boom(){
+  let x=Math.random()*cv.width, y=Math.random()*cv.height*0.6;
+  let colors=['#ff0055','#ffd700','#00ff88','#00ccff','#ff00ff','#ffffff'];
+  let c=colors[Math.floor(Math.random()*colors.length)];
+  for(let i=0;i<50;i++){
+    let a=Math.random()*Math.PI*2, v=Math.random()*5+1;
+    parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:60,c:c});
+  }
+}
+let fwTimer=setInterval(boom,700);
+boom(); boom();
+setInterval(function(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(function(p){return p.life>0;});
+  parts.forEach(function(p){
+    p.x+=p.vx; p.y+=p.vy; p.vy+=0.05; p.life--;
+    ctx.fillStyle=p.c;
+    ctx.beginPath(); ctx.arc(p.x,p.y,3,0,Math.PI*2); ctx.fill();
+  });
+},30);
+</script>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>አፍሪካኖ | AFRICANO</title>
+<style>
+body{font-family:sans-serif;margin:0;background:#111;color:#fff;text-align:center;padding-bottom:100px}
+header{background:linear-gradient(90deg,#078930,#fcdd09,#da121a);color:#000;padding:30px}
+section{background:#222;margin:20px;padding:25px;border-radius:20px}
+.piano{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
+.key{background:#fff;color:#000;width:52px;height:180px;border-radius:0 0 10px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:10px;font-weight:bold}
+.key.on{background:#fcdd09}
+button{padding:14px 28px;border-radius:30px;border:0;background:#078930;color:#fff;font-size:18px;cursor:pointer;margin:5px}
+.lyrics{font-size:26px;line-height:2.2}
+#lyrics span{padding:5px 8px;border-radius:8px;display:inline-block}
+#lyrics span.active{background:#fcdd09;color:#000}
+iframe{width:100%;max-width:560px;height:315px;border:0;border-radius:15px}
+input,textarea{width:90%;padding:14px;border-radius:12px;border:0;font-size:17px}
+#chat{background:#000;border-radius:15px;padding:15px;height:300px;overflow:auto;text-align:left}
+.msg{padding:12px;border-radius:15px;margin:10px 0;white-space:pre-wrap;line-height:1.7}
+.me{background:#078930}.ai{background:#333}
+#codeOut{background:#000;color:#00ff66;text-align:left;direction:ltr;padding:20px;border-radius:15px;height:320px;overflow:auto;font-family:monospace;white-space:pre-wrap}
+#explain{color:#fcdd09;font-size:19px}
+.whatsapp{position:fixed;bottom:18px;right:18px;background:#25D366;color:#fff;padding:14px 22px;border-radius:50px;text-decoration:none;font-weight:bold}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌍 አፍሪካኖ</h1><h2>AFRICANO 🎹🤖</h2>
+<p>Made by Abdelqader Omar 🇸🇩</p>
+</header>
+
+<section>
+<h2>🔥 ABDULQADIR CODE</h2>
+<div>
+<pre id="codeOut">// دوس الزر تحت</pre>
+<p id="explain">💚 الشرح هنا</p>
+</div>
+</section>
+
+<section>
+<h2>🤖 AI | الذكاء الاصطناعي</h2>
+<div id="chat"><div class="msg ai">ሰላም አፍሪካኖ 👋 اكتب: كود كبير</div></div>
+<br><input id="question" placeholder="اكتب هنا...">
+<br><button onclick="askAI()">🤖 اسأل</button>
+</section>
+
+<section>
+<h2>🎹 Piano | ፒያኖ</h2>
+<div class="piano" id="piano"></div>
+<p class="lyrics">Do Re Mi Fa Sol La Si Do<br>ዶ ሬ ሚ ፋ ሶል ላ ሲ ዶ</p>
+</section>
+
+<section>
+<h2>🎤 ፍቅር አዲስ | Fiker Addis ❤️</h2>
+<p class="lyrics" id="lyrics">
+<span>ፍቅር</span> <span>አዲስ</span> <span>ነው</span><br>
+<span>Fiker</span> <span>Addis</span> <span>New</span><br>
+<span>እወድሻለሁ</span> <span>❤️</span>
+</p>
+<button onclick="playSong()">▶️ Play Song</button>
+</section>
+
+<section>
+<h2>📺 Programming Videos</h2>
+<h3>HTML</h3><iframe src="https://www.youtube.com/embed/UB1O30fR-EE" allowfullscreen></iframe>
+<h3>JavaScript</h3><iframe src="https://www.youtube.com/embed/hdI2bqOjy3c" allowfullscreen></iframe>
+<h3>Python</h3><iframe src="https://www.youtube.com/embed/_uQrJ0TkZlc" allowfullscreen></iframe>
+</section>
+
+<section>
+<h2>📱 Contact</h2>
+<p>Abdelqader Omar - 0960150146</p>
+</section>
+
+<a class="whatsapp" href="https://wa.me/249960150146">💬 WhatsApp 0960150146</a>
+
+<script>
+// البيانو والأغنية
+const notes=[["ዶ","Do",261],["ሬ","Re",293],["ሚ","Mi",329],["ፋ","Fa",349],["ሶል","Sol",392],["ላ","La",440],["ሲ","Si",493],["ዶ","Do",523]];
+const piano=document.getElementById("piano"),words=document.querySelectorAll("#lyrics span");
+let ctx,wi=0;
+function sound(f){ctx=ctx||new AudioContext();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.value=.5;g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+1.2);o.start();o.stop(ctx.currentTime+1.2);}
+function sing(){words.forEach(w=>w.classList.remove("active"));if(wi>=words.length)wi=0;words[wi++].classList.add("active");}
+notes.forEach((n,i)=>{let k=document.createElement("div");k.className="key";k.id="k"+i;k.innerHTML=n[0]+"<br>"+n[1];k.onclick=()=>{sound(n[2]);sing();};piano.appendChild(k);});
+function playSong(){wi=0;[2,4,5,4,2,1,0].forEach((n,i)=>setTimeout(()=>{sound(notes[n][2]);sing();},i*550));}
+
+// الذكاء الاصطناعي
+function addMsg(t,c){let d=document.createElement("div");d.className="msg "+c;d.textContent=t;document.getElementById("chat").appendChild(d);return d;}
+function askAI(){
+ let q=document.getElementById("question").value.trim();if(!q)return;
+ addMsg(q,"me");document.getElementById("question").value="";
+ let t=addMsg("🤖 بكتب...","ai");
+ if(q.includes("كود")){writeBig();t.textContent="🔥 كتبت ليك الكود الكبير فوق، شوفو";window.scrollTo({top:0,behavior:"smooth"});}
+ else if(q.toLowerCase().includes("html"))t.textContent="HTML 💻 <h1>ሰላም አፍሪካኖ</h1>";
+ else if(q.includes("بيانو"))t.textContent="🎹 Do Re Mi Fa Sol La Si Do";
+ else t.textContent="اكتب: كود كبير";
+}
+</script>
+
+<script>
+// ===== كودك انت، مدمج هنا =====
+let out=document.getElementById('codeOut');
+let btn=document.createElement('button');
+btn.textContent='🔥 كود كبير';
+btn.onclick=writeBig;
+out.parentElement.appendChild(btn);
+
+function writeBig(){
+ let old=document.getElementById('bigName');if(old)old.remove();
+ let bigName=document.createElement('div');
+ bigName.id='bigName';
+ bigName.textContent='ABDULQADIR';
+ bigName.style.cssText='font-size:32px;font-weight:bold;color:#00ff66;letter-spacing:3px;margin:10px;direction:ltr';
+ out.parentElement.insertBefore(bigName,out);
+
+ let code=`// =====================
+ //  ABDULQADIR CODE
+ // =====================
+let name = "ABDULQADIR";
+let age = 20;
+let skill = "HTML + JavaScript";
+
+function welcome(user){
+  console.log("Welcome " + user);
+  console.log("You are learning code!");
+  return "★ " + user + " ★";
+}
+
+for(let i=1; i<=5; i++){
+  console.log(i + " - " + name);
+}
+
+welcome(name);
+alert("ABDULQADIR 💚");`;
+
+ out.textContent='';let i=0;
+ let x=setInterval(()=>{
+   out.textContent+=code[i++];
+   out.scrollTop=out.scrollHeight;
+   if(i>=code.length)clearInterval(x);
+ },25);
+
+ document.getElementById('explain').textContent='💚 شرح: function دي دالة، و for دي بتكرر الكود 5 مرات باسم ABDULQADIR';
+}
+</script>
+</body><script>
+function addMsg(t,c){
+  let d=document.createElement("div");
+  d.className="msg "+c;
+  d.textContent=t;
+  let chat=document.getElementById("chat");
+  chat.appendChild(d);
+  chat.scrollTop=chat.scrollHeight;
+  return d;
+}
+
+function askAI(){
+  let input=document.getElementById("question");
+  let q=input.value.trim();
+  if(!q){alert("اكتب سؤالك أول");return;}
+  addMsg(q,"me");
+  input.value="";
+  let t=addMsg("🤖 بكتب ليك...","ai");
+  let s=q.toLowerCase();
+
+  setTimeout(function(){
+    let a="";
+
+    if(s.includes("كود")||s.includes("abdulqadir")){
+      a="🔥 تمام، شغلت ليك الكود الكبير فوق";
+      writeBig();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    else if(s.includes("برمج")||s.includes("اتعلم")||s.includes("أتعلم")||s.includes("programming")){
+      a="💻 عايز تتعلم برمجة؟ نبدأ كده:\n1. HTML - عمل الموقع\n2. CSS - الألوان\n3. JavaScript - الحركة\n4. Python - لغة ساهلة\n\nاكتب HTML أبدأ ليك الدرس الأول";
+    }
+    else if(s.includes("html")) a="HTML 💻\nدي هيكل الموقع\n\n<h1>ሰላም አፍሪካኖ</h1>\n<h1> = عنوان كبير\n<p> = كلام عادي";
+    else if(s.includes("css")) a="CSS 🎨\nدي الألوان والشكل\n\nbody{background:black;color:white}\nh1{color:green}";
+    else if(s.includes("javascript")||s.includes("جافا")||s=="js") a="JavaScript ⚡\nدي بتخلي الموقع يتحرك ويرد عليك\n\nalert('ሰላም');\n\nزي الذكاء الاصطناعي ده، معمول بي JavaScript";
+    else if(s.includes("python")||s.includes("بايثون")) a="Python 🐍\nأسهل لغة تبدأ بيها\n\nprint('Hello Africano')\nprint('ሰላም')";
+    else if(s.includes("موقع")||s.includes("website")||s.includes("ويب")) a="🌐 الموقع بيتعمل بي 3 حاجات:\nHTML = الهيكل\nCSS = اللبس والألوان\nJavaScript = الحياة والحركة\n\nموقع أفريكانو ده معمول بي التلاتة";
+    else if(s.includes("بيانو")||s.includes("piano")||s.includes("موسيقى")||s.includes("ሙዚቃ")) a="🎹 البيانو نوتاتو:\nDo Re Mi Fa Sol La Si Do\nዶ ሬ ሚ ፋ ሶል ላ ሲ ዶ\n\nدوس الحروف تحت وحتسمع الصوت";
+    else if(s.includes("أغنية")||s.includes("اغنية")||s.includes("song")||s.includes("ዘፈን")||s.includes("ፍቅር")) a="❤️ ፍቅር አዲስ ነው\nFiker Addis New\nስጠኝ ፍቅርህን\nSitegn Fikirihin\nእወድሻለሁ = بحبك";
+    else if(s.includes("حب")||s.includes("حبيب")||s.includes("ፍቅር")) a="❤️ እወድሻለሁ\nEwedishalehu\nيعني بحبك بالأمهرية";
+    else if(s.includes("سلام")||s.includes("hello")||s.includes("ሰላም")||s.includes("هاي")) a="ሰላም عبدالقادر 👋🌍\nأنا ذكاء أفريكانو، اسألني أي حاجة";
+    else if(s.includes("اسم")||s.includes("منو")||s.includes("انت")) a="أنا ذكاء أفريكانو 🤖🌍\nعملني عبدالقادر عمر، صاحب الموقع ده";
+    else if(s.includes("واتساب")||s.includes("رقم")||s.includes("تلفون")) a="📱 واتساب عبدالقادر عمر\n0960150146";
+    else if(s.includes("كيف")||s.includes("شنو")||s.includes("ليه")||s.includes("متين")){
+      a="🤖 سؤالك: "+q+"\n\nأشرح ليك ببساطة:\nلو سؤالك عن البرمجة اكتب HTML\nلو عن الموسيقى اكتب بيانو\nلو عايز الكود اكتب كود كبير\n\nقول لي قصدك ياتو واحد وأنا أكتب ليك الدرس كامل";
+    }
+    else{
+      a="🤖 فهمت عليك، انت قلت:\n\""+q+"\"\n\nدي إجابتي ليك يا أفريكانو 🌍\nأنا لسه بتعلم منك، كل ما تسألني أكتر ببقى أذكى.\n\nعايز أكتب ليك عن شنو هسي؟\n💻 برمجة | 🎹 بيانو | ❤️ أغنية | 🔥 كود كبير";
+    }
+
+    t.textContent=a;
+    document.getElementById("chat").scrollTop=99999;
+  },600);
+}
+
+document.getElementById("question").addEventListener("keydown",function(e){
+  if(e.key==="Enter")askAI();
+});
+</script><script>
+function addMsg(t,c){
+  let d=document.createElement("div");
+  d.className="msg "+c;
+  d.textContent=t;
+  let chat=document.getElementById("chat");
+  chat.appendChild(d);
+  chat.scrollTop=chat.scrollHeight;
+  return d;
+}
+
+function askAI(){
+  let input=document.getElementById("question");
+  let q=input.value.trim();
+  if(!q){alert("ጻፍ / Write first");return;}
+  addMsg(q,"me");
+  input.value="";
+  let t=addMsg("🤖 እጽፋለሁ... Writing...","ai");
+  let s=q.toLowerCase();
+
+  setTimeout(function(){
+    let a="";
+
+    if(s.includes("كود")||s.includes("abdulqadir")||s.includes("code")){
+      a="🔥 ትልቁን ኮድ ከላይ አሳይቻለሁ\nI showed the big code above";
+      writeBig();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    else if(s.includes("html")){
+      a="💻 HTML ድረ-ገጽ ለመስራት ነው\nHTML is for building websites\n\n<h1>ሰላም አፍሪካኖ</h1>\n<h1>Hello Africano</h1>";
+    }
+    else if(s.includes("css")){
+      a="🎨 CSS ቀለም እና ንድፍ ነው\nCSS is colors and design\n\nbody{background:black;color:white}";
+    }
+    else if(s.includes("javascript")||s.includes("جافا")||s=="js"){
+      a="⚡ JavaScript እንቅስቃሴ ይሰጣል\nJavaScript makes movement\n\nalert('ሰላም / Hello');";
+    }
+    else if(s.includes("python")||s.includes("بايثون")){
+      a="🐍 Python ለጀማሪዎች ቀላል ነው\nPython is easy for beginners\n\nprint('ሰላም')\nprint('Hello')";
+    }
+    else if(s.includes("برمج")||s.includes("programming")||s.includes("ፕሮግራም")){
+      a="💻 ፕሮግራሚንግ መማር ትፈልጋለህ?\nDo you want to learn programming?\n\n1. HTML\n2. CSS\n3. JavaScript\n4. Python\n\nHTML ብለህ ጻፍ / Write HTML";
+    }
+    else if(s.includes("بيانو")||s.includes("piano")||s.includes("ፒያኖ")||s.includes("موسيقى")){
+      a="🎹 ፒያኖ ኖታዎች\nPiano notes\n\nDo Re Mi Fa Sol La Si Do\nዶ ሬ ሚ ፋ ሶል ላ ሲ ዶ";
+    }
+    else if(s.includes("أغنية")||s.includes("اغنية")||s.includes("song")||s.includes("ዘፈን")){
+      a="🎤 ፍቅር አዲስ ነው\nFiker Addis New\n\nስጠኝ ፍቅርህን\nSitegn Fikirihin\n\nእወድሻለሁ\nI love you ❤️";
+    }
+    else if(s.includes("سلام")||s.includes("hello")||s.includes("ሰላም")||s.includes("hi")){
+      a="ሰላም አብዱልቃድር 👋🌍\nHello Abdelqader\n\nእኔ የአፍሪካኖ AI ነኝ\nI am Africano AI\n\nጠይቀኝ / Ask me";
+    }
+    else if(s.includes("اسم")||s.includes("name")||s.includes("ስም")){
+      a="🤖 እኔ አፍሪካኖ ነኝ\nI am Africano\n\nየተሰራሁት በአብዱልቃድር ዑመር\nMade by Abdelqader Omar";
+    }
+    else if(s.includes("واتساب")||s.includes("whatsapp")||s.includes("رقم")){
+      a="📱 የዋትሳፕ ቁጥር\nWhatsApp number\n0960150146";
+    }
+    else if(s.includes("موقع")||s.includes("website")||s.includes("ድረ")){
+      a="🌐 ድረ-ገጽ በ3 ነገር ይሰራል\nA website is made with 3 things\n\nHTML = አጽም / Structure\nCSS = ቀለም / Colors\nJavaScript = ሕይወት / Life";
+    }
+    else{
+      a="🤖 ተረድቻለሁ\nI understand you\n\n\""+q+"\"\n\nስለ ምን ልጽፍልህ?\nWhat should I write for you?\n\n💻 HTML | 🎹 Piano | 🎤 Song | 🔥 Code";
+    }
+
+    t.textContent=a;
+    document.getElementById("chat").scrollTop=99999;
+  },600);
+}
+
+document.getElementById("question").addEventListener("keydown",function(e){
+  if(e.key==="Enter")askAI();
+});
+</script><script>
+// قسم فيديوهات تعلم الموسيقى
+let music=document.createElement("section");
+music.style.cssText="background:#222;margin:20px;padding:25px;border-radius:20px";
+music.innerHTML=`
+<h2>🎵 ሙዚቃ ተማር | Learn Music</h2>
+<p>تعلم الموسيقى بالفيديو</p>
+
+<h3>🎹 1. Piano for Beginners | ፒያኖ ለጀማሪዎች</h3>
+<iframe src="https://www.youtube.com/embed/4SXQ_wlbWog" allowfullscreen loading="lazy"></iframe>
+
+<h3>🎹 2. First Piano Lesson | የመጀመሪያ ትምህርት</h3>
+<iframe src="https://www.youtube.com/embed/SyFWsERW5hA" allowfullscreen loading="lazy"></iframe>
+
+<h3>🎹 3. Piano Notes Do Re Mi | ዶ ሬ ሚ</h3>
+<iframe src="https://www.youtube.com/embed/3unOs7Oekjo" allowfullscreen loading="lazy"></iframe>
+
+<h3>🎼 4. Music Theory | የሙዚቃ ንድፈ ሃሳብ</h3>
+<iframe src="https://www.youtube.com/embed/6gHEIF0rT2w" allowfullscreen loading="lazy"></iframe>
+
+<h3>🎼 5. Music Theory Lesson 1</h3>
+<iframe src="https://www.youtube.com/embed/ypKraHkY5GE" allowfullscreen loading="lazy"></iframe>
+
+<h3>🇪🇹 6. Krar | ክራር</h3>
+<iframe src="https://www.youtube.com/embed/ZLgDn2lyx6w" allowfullscreen loading="lazy"></iframe>
+
+<h3>🇪🇹 7. Masenqo | ማሲንቆ</h3>
+<iframe src="https://www.youtube.com/embed/ez4GbrMe4rs" allowfullscreen loading="lazy"></iframe>
+
+<h3>🇪🇹 8. Krar Music | የክራር ሙዚቃ</h3>
+<iframe src="https://www.youtube.com/embed/1PU_sdksFbU" allowfullscreen loading="lazy"></iframe>
+`;
+document.body.appendChild(music);
+
+// تنسيق الفيديوهات للتلفون
+music.querySelectorAll("iframe").forEach(function(v){
+  v.style.cssText="width:100%;max-width:560px;height:315px;border:0;border-radius:15px;margin:10px 0";
+});
+</script><script>
+// جيتار + غناء
+let gs=document.createElement("section");
+gs.style.cssText="background:#222;margin:20px;padding:25px;border-radius:20px";
+gs.innerHTML=`
+<h2>🎸 ጊታር ተማር | Learn Guitar</h2>
+
+<h3>🎸 1. First Guitar Lesson | የመጀመሪያ ትምህርት</h3>
+<iframe src="https://www.youtube.com/embed/jh7_FRlFPw4" allowfullscreen loading="lazy"></iframe>
+
+<h3>🎸 2. How to Play Guitar</h3>
+<iframe src="https://www.youtube.com/embed/OpHciMYBksk" allowfullscreen loading="lazy"></iframe>
+
+<h3>🎸 3. 8 Guitar Chords | ኮርዶች</h3>
+<iframe src="https://www.youtube.com/embed/pYXJy5O9j2I" allowfullscreen loading="lazy"></iframe>
+
+<h3>🎸 4. Basic Chords for Beginners</h3>
+<iframe src="https://www.youtube.com/embed/T3U71ds0Qp4" allowfullscreen loading="lazy"></iframe>
+
+<h2>🎤 መዝፈን ተማር | Learn Singing</h2>
+<p>تعلم الغناء والصوت</p>
+
+<h3>🎤 1. Vocal Warm Up | የድምጽ ማሞቂያ</h3>
+<iframe src="https://www.youtube.com/embed/7zDYhq37g1g" allowfullscreen loading="lazy"></iframe>
+
+<h3>🎤 2. Easy Singing Warmup</h3>
+<iframe src="https://www.youtube.com/embed/fJCfHHLf2Pg" allowfullscreen loading="lazy"></iframe>
+
+<h3>🎤 3. Singing Lesson 1</h3>
+<iframe src="https://www.youtube.com/embed/8sbHEUEy780" allowfullscreen loading="lazy"></iframe>
+
+<h3>🎤 4. Singing Lesson 2</h3>
+<iframe src="https://www.youtube.com/embed/qWXu9iKGqBQ" allowfullscreen loading="lazy"></iframe>
+`;
+document.body.appendChild(gs);
+gs.querySelectorAll("iframe").forEach(function(v){
+  v.style.cssText="width:100%;max-width:560px;height:315px;border:0;border-radius:15px;margin:10px 0";
+});
+</script>
+</html><section style="background:#222;margin:20px;padding:25px;border-radius:20px">
+  <h2>🪟 የዊንዶውስ ቪዲዮዎች | Windows Videos</h2>
+  <p>ዊንዶውስ መማር እና ችግሮችን ማስተካከል</p>
+  <p>Learn Windows and fix computer problems</p>
+
+  <p><a href="https://www.youtube.com/results?search_query=how+to+install+windows+10+11" target="_blank" style="color:#ffd700;font-size:20px">🎥 1. ዊንዶውስ መጫን | Install Windows</a></p>
+
+  <p><a href="https://www.youtube.com/results?search_query=windows+10+11+for+beginners+tutorial" target="_blank" style="color:#ffd700;font-size:20px">🎥 2. ዊንዶውስ ለጀማሪዎች | Windows for Beginners</a></p>
+
+  <p><a href="https://www.youtube.com/results?search_query=fix+slow+windows+computer" target="_blank" style="color:#ffd700;font-size:20px">🎥 3. ቀስ ያለ ኮምፒውተር ማስተካከል | Fix Slow Computer</a></p>
+
+  <p><a href="https://www.youtube.com/results?search_query=fix+blue+screen+windows" target="_blank" style="color:#ffd700;font-size:20px">🎥 4. ሰማያዊ ስክሪን ማስተካከል | Fix Blue Screen</a></p>
+
+  <p><a href="https://www.youtube.com/results?search_query=computer+repair+for+beginners" target="_blank" style="color:#ffd700;font-size:20px">🎥 5. የኮምፒውተር ጥገና | Computer Repair</a></p>
+</section>
+
+<footer style="background:#000;padding:30px;text-align:center;border-top:3px solid #ffd700">
+  <h2>🌍 አፍሪካኖ | AFRICANO</h2>
+  <p>አብዱልቃድር ኡመር | Abdelqader Omar</p>
+  <p>
+    <a href="https://wa.me/249960150146" target="_blank" style="background:#25D366;color:white;padding:15px 25px;border-radius:30px;text-decoration:none;font-size:20px">💬 WhatsApp | ዋትስአፕ<br>Abdelqader Omar<br>0960150146</a>
+  </p>
+  <p>© 2026 አብዱልቃድር ኡመር - አፍሪካኖ</p>
+  <p>© 2026 Abdelqader Omar - Africano</p>
+  <p>መብቱ በህግ የተጠበቀ ነው | All Rights Reserved</p>
+</footer>
+<section style="background:#222;margin:20px;padding:25px;border-radius:20px">
+<h2>📱 የሞባይል ችግሮች | Phone Problems</h2>
+<p><a href="https://www.youtube.com/results?search_query=fix+phone+problems" target="_blank" style="color:#ffd700;font-size:20px">🎥 የሞባይል ጥገና | Phone Repair</a></p>
+<p><a href="https://www.youtube.com/results?search_query=fix+slow+android+phone" target="_blank" style="color:#ffd700;font-size:20px">🎥 ቀስ ያለ ስልክ | Fix Slow Phone</a></p>
+</section>
+
+<section style="background:#222;margin:20px;padding:25px;border-radius:20px">
+<h2>💻 ፕሮግራሚንግ | Programming</h2>
+<p><a href="https://www.youtube.com/results?search_query=html+for+beginners" target="_blank" style="color:#ffd700;font-size:20px">🎥 HTML ለጀማሪዎች | HTML for Beginners</a></p>
+<p><a href="https://www.youtube.com/results?search_query=python+for+beginners" target="_blank" style="color:#ffd700;font-size:20px">🎥 Python ለጀማሪዎች | Python for Beginners</a></p>
+</section>
+
+<section style="background:#222;margin:20px;padding:25px;border-radius:20px">
+<h2>🇬🇧 እንግሊዝኛ መማር | Learn English</h2>
+<p><a href="https://www.youtube.com/results?search_query=learn+english+for+beginners" target="_blank" style="color:#ffd700;font-size:20px">🎥 እንግሊዝኛ | English Lessons</a></p>
+<p>Hello = ሰላም | Thank you = አመሰግናለሁ | How are you? = እንዴት ነህ?</p>
+</section>
+
+<section style="background:#222;margin:20px;padding:25px;border-radius:20px">
+<h2>🇪🇹 አማርኛ መማር | Learn Amharic</h2>
+<p><a href="https://www.youtube.com/results?search_query=learn+amharic+for+beginners" target="_blank" style="color:#ffd700;font-size:20px">🎥 አማርኛ | Amharic Lessons</a></p>
+<p>ሰላም = Hello | አመሰግናለሁ = Thank you | እባክዎ = Please</p>
+</section>
+
+<section style="background:#222;margin:20px;padding:25px;border-radius:20px">
+<h2>⚽ እግር ኳስ | Football</h2>
+<p><a href="https://www.youtube.com/results?search_query=football+highlights+today" target="_blank" style="color:#ffd700;font-size:20px">🎥 የኳስ ቪዲዮ | Football Videos</a></p>
+<p><a href="https://www.youtube.com/results?search_query=learn+football+skills" target="_blank" style="color:#ffd700;font-size:20px">🎥 የኳስ ክህሎት | Football Skills</a></p>
+</section>
+
+<section style="background:#222;margin:20px;padding:25px;border-radius:20px">
+<h2>🎮 ጨዋታዎች | Games</h2>
+<p><a href="https://www.youtube.com/results?search_query=best+android+games" target="_blank" style="color:#ffd700;font-size:20px">🎥 ምርጥ ጨዋታዎች | Best Games</a></p>
+<p><a href="https://www.youtube.com/results?search_query=free+pc+games" target="_blank" style="color:#ffd700;font-size:20px">🎥 ነፃ የኮምፒውተር ጨዋታ | Free PC Games</a></p>
+</section>
+
+<section style="background:#222;margin:20px;padding:25px;border-radius:20px">
+<h2>🛒 ሱቅ | Shop</h2>
+<p>ለመግዛት በዋትስአፕ ያነጋግሩን</p>
+<p>To buy, contact us on WhatsApp</p>
+<p><a href="https://wa.me/249960150146?text=Hello%20Africano%20I%20want%20to%20buy" target="_blank" style="background:#25D366;color:white;padding:15px 25px;border-radius:30px;text-decoration:none">💬 መግዛት | Buy Now</a></p>
+</section>
+
+<section style="background:#222;margin:20px;padding:25px;border-radius:20px">
+<h2>📸 የአፍሪካኖ ፎቶዎች | Africano Gallery</h2>
+<p>አብዱልቃድር ኡመር | Abdelqader Omar</p>
+<p>🌍 አፍሪካኖ | AFRICANO</p>
+<p>ፎቶዎች በቅርቡ | Photos Coming Soon</p>
+</section>
+<section style="background:linear-gradient(135deg,#ff0055,#ffd700);margin:20px;padding:30px;border-radius:25px;text-align:center;color:white">
+  <h2>🎁 مفاجأة | Surprise | ስጦታ</h2>
+  <p>سميرة ❤️ سيساي ❤️ أيوب</p>
+  <p>Samira ❤️ Sisay ❤️ Ayoub</p>
+  <p>ሳሚራ ❤️ ሲሳይ ❤️ አዩብ</p>
+  <p>دوس على اسمك 👇</p>
+
+  <details style="background:white;color:#222;margin:15px;padding:20px;border-radius:20px">
+    <summary style="font-size:24px;cursor:pointer">💖 سميرة | Samira | ሳሚራ</summary>
+    <h3>🎉 مفاجأة يا سميرة!</h3>
+    <p>انتي نور أفريكانو 🌟</p>
+    <p>You are the light of Africano 🌟</p>
+    <p>አንቺ የአፍሪካኖ ብርሃን ነሽ 🌟</p>
+    <p>من عبدالقادر عمر ❤️</p>
+    <p>From Abdelqader Omar ❤️</p>
+  </details>
+
+  <details style="background:white;color:#222;margin:15px;padding:20px;border-radius:20px">
+    <summary style="font-size:24px;cursor:pointer">🔥 سيساي | Sisay | ሲሳይ</summary>
+    <h3>🎉 مفاجأة يا سيساي!</h3>
+    <p>انت أخو أفريكانو القوي 💪</p>
+    <p>You are the strong brother of Africano 💪</p>
+    <p>አንተ የአፍሪካኖ ጠንካራ ወንድም ነህ 💪</p>
+    <p>من عبدالقادر عمر ❤️</p>
+    <p>From Abdelqader Omar ❤️</p>
+  </details>
+
+  <details style="background:white;color:#222;margin:15px;padding:20px;border-radius:20px">
+    <summary style="font-size:24px;cursor:pointer">⭐ أيوب | Ayoub | አዩብ</summary>
+    <h3>🎉 مفاجأة يا أيوب!</h3>
+    <p>انت نجم أفريكانو ⭐</p>
+    <p>You are the star of Africano ⭐</p>
+    <p>አንተ የአፍሪካኖ ኮከብ ነህ ⭐</p>
+    <p>من عبدالقادر عمر ❤️</p>
+    <p>From Abdelqader Omar ❤️</p>
+  </details>
+
+  <h3>🌍 أفريكانو بيجمعنا | Africano brings us together</h3>
+  <p>አፍሪካኖ ያገናኘናል ❤️</p>
+</section>
+<section style="background:linear-gradient(135deg,#ff0055,#ff77aa,#ffd700);margin:20px;padding:35px;border-radius:25px;text-align:center;color:white">
+  <h1>💖 SAMIRA 💖</h1>
+  <h2>ሳሚራ</h2>
+  <p style="font-size:22px">🎁 Special Surprise For You 🎁</p>
+  <p style="font-size:20px">ልዩ ስጦታ ለአንቺ ብቻ</p>
+
+  <details style="background:white;color:#ff0055;margin:20px;padding:25px;border-radius:20px">
+    <summary style="font-size:26px;cursor:pointer">💌 Click Here Samira | እዚህ ንኪ ሳሚራ</summary>
+    <h2>🌹 Samira | ሳሚራ 🌹</h2>
+    <p style="font-size:20px;color:#222">You are the most beautiful surprise in Africano ✨</p>
+    <p style="font-size:20px;color:#222">አንቺ በአፍሪካኖ ውስጥ በጣም ቆንጆ ስጦታ ነሽ ✨</p>
+    <p style="font-size:20px;color:#222">You are the light of my heart ❤️</p>
+    <p style="font-size:20px;color:#222">አንቺ የልቤ ብርሃን ነሽ ❤️</p>
+    <h3>❤️❤️❤️</h3>
+    <p style="color:#222">From Abdelqader Omar</p>
+    <p style="color:#222">ከአብዱልቃድር ኡመር</p>
+    <h2>🌍 AFRICANO | አፍሪካኖ 🌍</h2>
+  </details>
+</section>
+<section style="background:#111;margin:20px;padding:30px;border-radius:25px;text-align:center;color:white">
+  <h2>🎮 Game | ጨዋታ</h2>
+  <p>Samira ❤️ Sisay ❤️ Ayoub</p>
+  <p>ሳሚራ ❤️ ሲሳይ ❤️ አዩብ</p>
+  <p style="font-size:20px">Click the heart 10 times to win!</p>
+  <p style="font-size:20px">ለማሸነፍ ልቡን 10 ጊዜ ንካ!</p>
+
+  <h1 id="score" style="color:#ffd700">0 / 10</h1>
+
+  <button onclick="play()" style="font-size:80px;background:none;border:none;cursor:pointer">❤️</button>
+
+  <h2 id="win" style="color:#00ff88"></h2>
+
+  <button onclick="restart()" style="background:#ffd700;border:none;padding:15px 30px;border-radius:15px;font-size:18px;cursor:pointer">🔄 Play Again | እንደገና ጀምር</button>
+</section>
+
+<script>
+let n=0;
+function play(){
+  n++;
+  document.getElementById('score').innerHTML=n+' / 10';
+  if(n>=10){
+    document.getElementById('win').innerHTML='🎉 You Win! | አሸንፈሃል! 🎉<br>🏆 AFRICANO CHAMPION 🏆';
+  }
+}
+function restart(){
+  n=0;
+  document.getElementById('score').innerHTML='0 / 10';
+  document.getElementById('win').innerHTML='';
+}
+</script>
+<section style="background:linear-gradient(135deg,#0011ff,#00ccff);margin:20px;padding:30px;border-radius:25px;text-align:center;color:white">
+  <h2>🔢 Guess The Number</h2>
+  <h2>ቁጥሩን ገምት</h2>
+  <p>Samira ❤️ Sisay ❤️ Ayoub</p>
+  <p style="font-size:20px">I am thinking of a number from 1 to 10</p>
+  <p style="font-size:20px">ከ1 እስከ 10 ቁጥር አስባለሁ</p>
+
+  <input id="guess" type="number" min="1" max="10" placeholder="1 - 10" style="font-size:28px;width:120px;text-align:center;padding:15px;border-radius:15px;border:none">
+  <br><br>
+  <button onclick="check()" style="background:#ffd700;border:none;padding:15px 35px;border-radius:15px;font-size:20px;cursor:pointer">🎯 Guess | ገምት</button>
+
+  <h2 id="result"></h2>
+  <p id="tries"></p>
+
+  <button onclick="newGame()" style="background:white;border:none;padding:12px 25px;border-radius:15px;font-size:16px;cursor:pointer">🔄 New Game | አዲስ ጨዋታ</button>
+</section>
+
+<script>
+let secret=Math.floor(Math.random()*10)+1;
+let count=0;
+function check(){
+  let g=Number(document.getElementById('guess').value);
+  count++;
+  if(g===secret){
+    document.getElementById('result').innerHTML='🎉 Correct! You Win! 🏆<br>🎉 ትክክል! አሸንፈሃል! 🏆';
+  }else if(g<secret){
+    document.getElementById('result').innerHTML='⬆️ Higher! | ከፍ ያለ!';
+  }else{
+    document.getElementById('result').innerHTML='⬇️ Lower! | ዝቅ ያለ!';
+  }
+  document.getElementById('tries').innerHTML='Tries: '+count+' | ሙከራ: '+count;
+}
+function newGame(){
+  secret=Math.floor(Math.random()*10)+1;
+  count=0;
+  document.getElementById('guess').value='';
+  document.getElementById('result').innerHTML='';
+  document.getElementById('tries').innerHTML='';
+}
+</script>
+<section style="background:#222;margin:20px;padding:30px;border-radius:25px;text-align:center;color:white">
+  <h2>🧠 AFRICANO QUIZ</h2>
+  <h2>የአፍሪካኖ ጥያቄዎች</h2>
+  <p>Samira ❤️ Sisay ❤️ Ayoub</p>
+
+  <h3>1. Who is the owner of Africano?</h3>
+  <p>የአፍሪካኖ ባለቤት ማነው?</p>
+  <button onclick="ans(this,true)" style="padding:15px;margin:5px;border-radius:12px;border:none;font-size:16px">Abdelqader Omar</button>
+  <button onclick="ans(this,false)" style="padding:15px;margin:5px;border-radius:12px;border:none;font-size:16px">Sisay</button>
+  <button onclick="ans(this,false)" style="padding:15px;margin:5px;border-radius:12px;border:none;font-size:16px">Ayoub</button>
+
+  <h3>2. Who is the light of Africano?</h3>
+  <p>የአፍሪካኖ ብርሃን ማናት?</p>
+  <button onclick="ans(this,false)" style="padding:15px;margin:5px;border-radius:12px;border:none;font-size:16px">Ayoub</button>
+  <button onclick="ans(this,true)" style="padding:15px;margin:5px;border-radius:12px;border:none;font-size:16px">Samira 💖</button>
+  <button onclick="ans(this,false)" style="padding:15px;margin:5px;border-radius:12px;border:none;font-size:16px">Sisay</button>
+
+  <h3>3. Who is the strong brother?</h3>
+  <p>ጠንካራው ወንድም ማነው?</p>
+  <button onclick="ans(this,true)" style="padding:15px;margin:5px;border-radius:12px;border:none;font-size:16px">Sisay 💪</button>
+  <button onclick="ans(this,false)" style="padding:15px;margin:5px;border-radius:12px;border:none;font-size:16px">Samira</button>
+  <button onclick="ans(this,false)" style="padding:15px;margin:5px;border-radius:12px;border:none;font-size:16px">Ayoub</button>
+
+  <h3>4. Who is the star of Africano?</h3>
+  <p>የአፍሪካኖ ኮከብ ማነው?</p>
+  <button onclick="ans(this,false)" style="padding:15px;margin:5px;border-radius:12px;border:none;font-size:16px">Sisay</button>
+  <button onclick="ans(this,false)" style="padding:15px;margin:5px;border-radius:12px;border:none;font-size:16px">Samira</button>
+  <button onclick="ans(this,true)" style="padding:15px;margin:5px;border-radius:12px;border:none;font-size:16px">Ayoub ⭐</button>
+
+  <h1 id="quizScore" style="color:#ffd700">Score: 0 / 4 | ነጥብ: 0 / 4</h1>
+  <h2 id="quizWin" style="color:#00ff88"></h2>
+</section>
+
+<script>
+let q=0;
+function ans(btn,correct){
+  if(btn.disabled) return;
+  btn.disabled=true;
+  if(correct){
+    btn.style.background='#00ff88';
+    q++;
+  }else{
+    btn.style.background='#ff0055';
+    btn.style.color='white';
+  }
+  document.getElementById('quizScore').innerHTML='Score: '+q+' / 4 | ነጥብ: '+q+' / 4';
+  if(q===4){
+    document.getElementById('quizWin').innerHTML='🎉 Perfect! Africano Champion! 🏆<br>🎉 ፍጹም! የአፍሪካኖ ሻምፒዮን! 🏆';
+  }
+}
+</script>
+<section style="background:#111;margin:20px;padding:30px;border-radius:25px;text-align:center;color:white">
+  <h2>✂️ Rock Paper Scissors</h2>
+  <h2>ድንጋይ ወረቀት መቀስ</h2>
+  <p>Samira ❤️ Sisay ❤️ Ayoub</p>
+  <button onclick="rps('🪨')" style="font-size:50px;padding:15px;margin:5px;border-radius:15px;border:none;cursor:pointer">🪨</button>
+  <button onclick="rps('📄')" style="font-size:50px;padding:15px;margin:5px;border-radius:15px;border:none;cursor:pointer">📄</button>
+  <button onclick="rps('✂️')" style="font-size:50px;padding:15px;margin:5px;border-radius:15px;border:none;cursor:pointer">✂️</button>
+  <h2 id="rpsResult"></h2>
+  <h3 id="rpsScore" style="color:#ffd700">You: 0 | Computer: 0</h3>
+</section>
+
+<script>
+let you=0, pc2=0;
+function rps(me){
+  let arr=['🪨','📄','✂️'];
+  let com=arr[Math.floor(Math.random()*3)];
+  let txt='You: '+me+' | Computer: '+com+'<br>';
+  if(me===com){ txt+='🤝 Draw! | እኩል!'; }
+  else if((me==='🪨'&&com==='✂️')||(me==='📄'&&com==='🪨')||(me==='✂️'&&com==='📄')){
+    you++; txt+='🎉 You Win! | አሸንፈሃል!';
+  }else{
+    pc2++; txt+='😢 Computer Wins! | ኮምፒውተሩ አሸንፏል!';
+  }
+  document.getElementById('rpsResult').innerHTML=txt;
+  document.getElementById('rpsScore').innerHTML='You: '+you+' | Computer: '+pc2;
+}
+</script>
+
+<section style="background:linear-gradient(135deg,#00aa55,#ffd700,#ff0055);margin:20px;padding:35px;border-radius:25px;text-align:center;color:white">
+  <h1>🎁 BIG SURPRISE 🎁</h1>
+  <h2>ትልቅ ስጦታ</h2>
+  <h2>Samira 💖 Sisay 💪 Ayoub ⭐</h2>
+  <p style="font-size:20px">ሳሚራ 💖 ሲሳይ 💪 አዩብ ⭐</p>
+  <details style="background:white;color:#222;margin:20px;padding:25px;border-radius:20px">
+    <summary style="font-size:26px;cursor:pointer;color:#ff0055">🎁 Open The Surprise | ስጦታውን ክፈት</summary>
+    <h1>🎉🎊🎉</h1>
+    <h2>You Are Family ❤️</h2>
+    <h2>እናንተ ቤተሰብ ናችሁ ❤️</h2>
+    <p style="font-size:20px">Africano is not just a website</p>
+    <p style="font-size:20px">አፍሪካኖ ድህረ ገጽ ብቻ አይደለም</p>
+    <p style="font-size:20px">Africano is love, family and friendship 🌍</p>
+    <p style="font-size:20px">አፍሪካኖ ፍቅር፣ ቤተሰብ እና ወዳጅነት ነው 🌍</p>
+    <h3>From Abdelqader Omar ❤️</h3>
+    <h3>ከአብዱልቃድር ኡመር ❤️</h3>
+    <h1>🌍 AFRICANO | አፍሪካኖ 🌍</h1>
+  </details>
+</section>
+<section style="background:linear-gradient(135deg,#ff0055,#660022);margin:20px;padding:30px;border-radius:25px;text-align:center;color:white">
+  <h2>🌹🐦 Flying Roses 🐦🌹</h2>
+  <h2>የሚበር ጽጌረዳዎች</h2>
+  <p style="font-size:19px">Choose your name, catch 10 flying roses!</p>
+  <p style="font-size:19px">ስምህን ምረጥ፣ 10 የሚበሩ ጽጌረዳዎችን ያዝ!</p>
+
+  <button onclick="choose4('samira')" style="background:white;color:#ff0055;border:none;padding:15px 20px;margin:5px;border-radius:15px;font-size:18px;cursor:pointer">💖 Samira | ሳሚራ</button>
+  <button onclick="choose4('sisay')" style="background:white;color:#ff0055;border:none;padding:15px 20px;margin:5px;border-radius:15px;font-size:18px;cursor:pointer">💪 Sisay | ሲሳይ</button>
+  <button onclick="choose4('ayoub')" style="background:white;color:#ff0055;border:none;padding:15px 20px;margin:5px;border-radius:15px;font-size:18px;cursor:pointer">⭐ Ayoub | አዩብ</button>
+
+  <h1 id="roseScore4" style="color:#ffd700">🌹 0 / 10</h1>
+  <p id="garden4" style="font-size:26px;min-height:35px"></p>
+
+  <div id="sky" style="background:linear-gradient(#87ceeb,#ffffff);height:340px;border-radius:20px;position:relative;margin:15px;overflow:hidden"></div>
+
+  <div id="roseMsg4" style="background:white;color:#222;border-radius:20px;padding:5px;margin:15px"></div>
+  <button onclick="roseRestart4()" style="background:#ffd700;border:none;padding:14px 28px;border-radius:15px;font-size:17px;cursor:pointer">🔄 Play Again | እንደገና ጀምር</button>
+</section>
+
+<script>
+let person4='', roses4=0, flyTimer=null, birds=[];
+function makeRoses(){
+  let sky=document.getElementById('sky');
+  sky.innerHTML=''; birds=[];
+  for(let i=0;i<6;i++){
+    let b=document.createElement('button');
+    b.innerHTML='🌹';
+    b.style.cssText='font-size:48px;background:none;border:none;cursor:pointer;position:absolute;padding:0';
+    let obj={el:b, x:Math.random()*80, y:Math.random()*75, vx:(Math.random()*1.4+0.8)*(Math.random()<0.5?-1:1), vy:(Math.random()*1.0+0.5)*(Math.random()<0.5?-1:1)};
+    b.onclick=function(){ catchRose4(obj); };
+    sky.appendChild(b);
+    birds.push(obj);
+  }
+}
+function fly(){
+  birds.forEach(function(o){
+    o.x+=o.vx; o.y+=o.vy;
+    if(o.x<0||o.x>85) o.vx*=-1;
+    if(o.y<0||o.y>80) o.vy*=-1;
+    o.el.style.left=o.x+'%';
+    o.el.style.top=o.y+'%';
+  });
+}
+function choose4(p){
+  person4=p; roses4=0;
+  document.getElementById('roseScore4').innerHTML='🌹 0 / 10';
+  document.getElementById('garden4').innerHTML='';
+  document.getElementById('roseMsg4').innerHTML='<h3>🐦🌹 Catch the flying roses! | የሚበሩትን ጽጌረዳዎች ያዝ!</h3>';
+  makeRoses();
+  clearInterval(flyTimer);
+  flyTimer=setInterval(fly,30);
+}
+function catchRose4(o){
+  if(person4===''||roses4>=10) return;
+  roses4++;
+  document.getElementById('roseScore4').innerHTML='🌹 '+roses4+' / 10';
+  document.getElementById('garden4').innerHTML+='🌹';
+  o.x=Math.random()*80; o.y=Math.random()*75;
+  o.vx*=1.15; o.vy*=1.15;
+  if(roses4>=10){
+    clearInterval(flyTimer);
+    let msg='';
+    if(person4==='samira'){
+      msg='<h2 style="color:#ff0055">💖 For Samira | ለሳሚራ 💖</h2><p style="font-size:20px">Samira, you caught 10 flying roses 🌹🐦</p><p style="font-size:20px">ሳሚራ፣ 10 የሚበሩ ጽጌረዳዎችን ያዝሽ 🌹</p><p style="font-size:20px">You are beautiful like a rose ✨</p><p style="font-size:20px">አንቺ እንደ ጽጌረዳ ቆንጆ ነሽ ✨</p><h3>From Abdelqader Omar ❤️</h3><h3>ከአብዱልቃድር ኡመር ❤️</h3>';
+    }
+    if(person4==='sisay'){
+      msg='<h2 style="color:#ff0055">💪 For Sisay | ለሲሳይ 💪</h2><p style="font-size:20px">Sisay, you caught 10 flying roses 🌹🐦</p><p style="font-size:20px">ሲሳይ፣ 10 የሚበሩ ጽጌረዳዎችን ያዝክ 🌹</p><p style="font-size:20px">You are my strong brother 💪</p><p style="font-size:20px">አንተ ጠንካራ ወንድሜ ነህ 💪</p><h3>From Abdelqader Omar ❤️</h3><h3>ከአብዱልቃድር ኡመር ❤️</h3>';
+    }
+    if(person4==='ayoub'){
+      msg='<h2 style="color:#ff0055">⭐ For Ayoub | ለአዩብ ⭐</h2><p style="font-size:20px">Ayoub, you caught 10 flying roses 🌹🐦</p><p style="font-size:20px">አዩብ፣ 10 የሚበሩ ጽጌረዳዎችን ያዝክ 🌹</p><p style="font-size:20px">You are the star of Africano ✨</p><p style="font-size:20px">አንተ የአፍሪካኖ ኮከብ ነህ ✨</p><h3>From Abdelqader Omar ❤️</h3><h3>ከአብዱልቃድር ኡመር ❤️</h3>';
+    }
+    document.getElementById('roseMsg4').innerHTML=msg;
+  }
+}
+function roseRestart4(){
+  clearInterval(flyTimer);
+  roses4=0; person4='';
+  document.getElementById('roseScore4').innerHTML='🌹 0 / 10';
+  document.getElementById('garden4').innerHTML='';
+  document.getElementById('roseMsg4').innerHTML='';
+  document.getElementById('sky').innerHTML='';
+}
+makeRoses();
+</script>
+<section style="background:linear-gradient(135deg,#6600ff,#ff00aa);margin:20px;padding:30px;border-radius:25px;text-align:center;color:white">
+  <h2>🦋 Flying Butterflies 🦋</h2>
+  <h2>የሚበሩ ቢራቢሮዎች</h2>
+  <p style="font-size:19px">Choose your name, catch 10 butterflies!</p>
+  <p style="font-size:19px">ስምህን ምረጥ፣ 10 ቢራቢሮዎችን ያዝ!</p>
+
+  <button onclick="choose5('samira')" style="background:white;color:#6600ff;border:none;padding:15px 20px;margin:5px;border-radius:15px;font-size:18px;cursor:pointer">💖 Samira | ሳሚራ</button>
+  <button onclick="choose5('sisay')" style="background:white;color:#6600ff;border:none;padding:15px 20px;margin:5px;border-radius:15px;font-size:18px;cursor:pointer">💪 Sisay | ሲሳይ</button>
+  <button onclick="choose5('ayoub')" style="background:white;color:#6600ff;border:none;padding:15px 20px;margin:5px;border-radius:15px;font-size:18px;cursor:pointer">⭐ Ayoub | አዩብ</button>
+
+  <h1 id="bfScore" style="color:#ffd700">🦋 0 / 10</h1>
+  <p id="bfGarden" style="font-size:26px;min-height:35px"></p>
+  <div id="bfSky" style="background:linear-gradient(#ffe6ff,#87ceeb);height:340px;border-radius:20px;position:relative;margin:15px;overflow:hidden"></div>
+  <div id="bfMsg" style="background:white;color:#222;border-radius:20px;padding:5px;margin:15px"></div>
+  <button onclick="bfRestart()" style="background:#ffd700;border:none;padding:14px 28px;border-radius:15px;font-size:17px;cursor:pointer">🔄 Play Again | እንደገና ጀምር</button>
+</section>
+
+<script>
+let person5='', bf=0, bfTimer=null, bfs=[];
+function makeBf(){
+  let sky=document.getElementById('bfSky');
+  sky.innerHTML=''; bfs=[];
+  for(let i=0;i<6;i++){
+    let b=document.createElement('button');
+    b.innerHTML='🦋';
+    b.style.cssText='font-size:48px;background:none;border:none;cursor:pointer;position:absolute;padding:0';
+    let o={el:b,x:Math.random()*80,y:Math.random()*75,vx:(Math.random()*1.5+0.9)*(Math.random()<0.5?-1:1),vy:(Math.random()*1.1+0.6)*(Math.random()<0.5?-1:1)};
+    b.onclick=function(){catchBf(o);};
+    sky.appendChild(b); bfs.push(o);
+  }
+}
+function flyBf(){
+  bfs.forEach(function(o){
+    o.x+=o.vx; o.y+=o.vy;
+    if(o.x<0||o.x>85)o.vx*=-1;
+    if(o.y<0||o.y>80)o.vy*=-1;
+    o.el.style.left=o.x+'%'; o.el.style.top=o.y+'%';
+  });
+}
+function choose5(p){
+  person5=p; bf=0;
+  document.getElementById('bfScore').innerHTML='🦋 0 / 10';
+  document.getElementById('bfGarden').innerHTML='';
+  document.getElementById('bfMsg').innerHTML='<h3>🦋 Catch them! | ያዛቸው!</h3>';
+  makeBf(); clearInterval(bfTimer); bfTimer=setInterval(flyBf,30);
+}
+function catchBf(o){
+  if(person5===''||bf>=10)return;
+  bf++;
+  document.getElementById('bfScore').innerHTML='🦋 '+bf+' / 10';
+  document.getElementById('bfGarden').innerHTML+='🦋';
+  o.x=Math.random()*80; o.y=Math.random()*75; o.vx*=1.15; o.vy*=1.15;
+  if(bf>=10){
+    clearInterval(bfTimer);
+    let m='';
+    if(person5==='samira') m='<h2 style="color:#ff00aa">💖 Samira | ሳሚራ 💖</h2><p style="font-size:20px">You are free and beautiful like a butterfly 🦋</p><p style="font-size:20px">አንቺ እንደ ቢራቢሮ ነፃ እና ቆንጆ ነሽ 🦋</p><h3>From Abdelqader Omar ❤️</h3><h3>ከአብዱልቃድር ኡመር ❤️</h3>';
+    if(person5==='sisay') m='<h2 style="color:#ff00aa">💪 Sisay | ሲሳይ 💪</h2><p style="font-size:20px">You fly high, my strong brother 🦋</p><p style="font-size:20px">ከፍ ብለህ ትበርራለህ፣ ጠንካራ ወንድሜ 🦋</p><h3>From Abdelqader Omar ❤️</h3><h3>ከአብዱልቃድር ኡመር ❤️</h3>';
+    if(person5==='ayoub') m='<h2 style="color:#ff00aa">⭐ Ayoub | አዩብ ⭐</h2><p style="font-size:20px">You shine and fly like a star 🦋⭐</p><p style="font-size:20px">እንደ ኮከብ ታበራለህ እና ትበርራለህ 🦋⭐</p><h3>From Abdelqader Omar ❤️</h3><h3>ከአብዱልቃድር ኡመር ❤️</h3>';
+    document.getElementById('bfMsg').innerHTML=m;
+  }
+}
+function bfRestart(){
+  clearInterval(bfTimer); bf=0; person5='';
+  document.getElementById('bfScore').innerHTML='🦋 0 / 10';
+  document.getElementById('bfGarden').innerHTML='';
+  document.getElementById('bfMsg').innerHTML='';
+  document.getElementById('bfSky').innerHTML='';
+}
+makeBf();
+</script>
+
+<section style="background:linear-gradient(135deg,#ffd700,#ff7700,#ff0055);margin:20px;padding:35px;border-radius:25px;text-align:center;color:white">
+  <h1>🎁 NEW SURPRISE 🎁</h1>
+  <h2>አዲስ ስጦታ</h2>
+  <h2>Samira 💖 Sisay 💪 Ayoub ⭐</h2>
+  <details style="background:white;color:#222;margin:20px;padding:25px;border-radius:20px">
+    <summary style="font-size:26px;cursor:pointer;color:#ff0055">🦋🌹 Open | ክፈት 🌹🦋</summary>
+    <h1>🌹🦋⭐</h1>
+    <h2>Roses for Samira 🌹</h2>
+    <p style="font-size:20px">ጽጌረዳዎች ለሳሚራ 🌹</p>
+    <h2>Strength for Sisay 💪</h2>
+    <p style="font-size:20px">ኃይል ለሲሳይ 💪</p>
+    <h2>Stars for Ayoub ⭐</h2>
+    <p style="font-size:20px">ኮከቦች ለአዩብ ⭐</p>
+    <h2>And love for all of you ❤️</h2>
+    <p style="font-size:20px">ፍቅር ለሁላችሁም ❤️</p>
+    <h3>From Abdelqader Omar</h3>
+    <h3>ከአብዱልቃድር ኡመር</h3>
+    <h1>🌍 AFRICANO | አፍሪካኖ 🌍</h1>
+  </details>
+</section>
+<h2>📱 شارك الموقع بالباركود</h2>
+<h3>በQR ኮድ ድህረ ገጹን ያጋሩ</h3>
+<h3>Share this site with QR Code</h3>
+<script>
+// باركود مشاركة موقع Africano
+let shareBox=document.createElement('section');
+shareBox.innerHTML=`
+<h2>📷 شارك الموقع بالباركود</h2>
+<p>افتح الكاميرا وامسح الباركود</p>
+<img width="200" height="200" style="background:#fff;padding:10px;border-radius:15px"
+src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(location.href)}">
+<br><br>
+<button onclick="shareAfricano()">📤 مشاركة الموقع</button>
+`;
+document.body.appendChild(shareBox);
+
+function shareAfricano(){
+  if(navigator.share){
+    navigator.share({title:'Africano',text:'🌍 موقع Africano',url:location.href});
+  }else{
+    navigator.clipboard.writeText(location.href);
+    alert('تم نسخ رابط الموقع ✅');
+  }
+}
+</script>
+
+</body>
+</html>
+<script>
+// ===== Africano Additions =====
+let box=document.createElement('div');
+box.innerHTML=`
+<hr>
+<button onclick="toggleMode()">🌙 ሌሊት / ☀️ ቀን - Night / Day</button>
+
+<h2 id="welcome">🌍 እንኳን ወደ Africano በደህና መጡ - Welcome to Africano</h2>
+<button onclick="setLang('am')">አማርኛ</button>
+<button onclick="setLang('en')">English</button>
+
+<h2>👥 የጎብኚዎች ቆጣሪ - Visitors Counter</h2>
+<p>ድህረ ገጹን <b id="visits"></b> ጊዜ ገብተዋል - You visited <b id="visits2"></b> times</p>
+
+<h2>🎮 የነጥብ ጨዋታ - Points Game</h2>
+<p>ነጥብ - Points: <b id="score">0</b></p>
+<button onclick="playGame()">⭐ እዚህ ይጫኑ - Click Here</button>
+
+<h2>🖼️ የአፍሪካ ምስሎች - Africa Photos</h2>
+<img width="90%" style="border-radius:15px;margin:5px" src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=800">
+<img width="90%" style="border-radius:15px;margin:5px" src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=800">
+<img width="90%" style="border-radius:15px;margin:5px" src="https://images.unsplash.com/photo-1489392191049-fc10c97e64b6?w=800">
+
+<h2>🎵 ዘፈን - Song</h2>
+<audio controls style="width:90%">
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+`;
+document.body.appendChild(box);
+
+let dark=false;
+function toggleMode(){
+  dark=!dark;
+  document.body.style.background=dark?'#111':'#fff';
+  document.body.style.color=dark?'#fff':'#000';
+}
+
+function setLang(l){
+  let t={am:'🌍 እንኳን ወደ Africano በደህና መጡ',en:'🌍 Welcome to Africano'};
+  document.getElementById('welcome').innerText=t[l];
+}
+
+let v=localStorage.getItem('visits')||0;
+v++; localStorage.setItem('visits',v);
+document.getElementById('visits').innerText=v;
+document.getElementById('visits2').innerText=v;
+
+let s=0;
+function playGame(){
+  s+=10;
+  document.getElementById('score').innerText=s;
+  if(s==100) alert('🎉 እንኳን ደስ አለዎት! 100 ነጥብ ደርሰዋል - Congratulations! You reached 100 points');
+}
+</script>
+<script>
+let vbox=document.createElement('div');
+vbox.innerHTML=`
+<hr>
+<h2>🎬 የሙዚቃ ትምህርት ቪዲዮዎች - Music Lesson Videos</h2>
+
+<h3>🎹 የኪቦርድ ትምህርት - Keyboard Lesson</h3>
+<iframe width="90%" height="220" style="border-radius:15px" src="https://www.youtube.com/embed?listType=search&list=የኪቦርድ+ትምህርት+አማርኛ" allowfullscreen></iframe>
+<br><a href="https://www.youtube.com/results?search_query=የኪቦርድ+ትምህርት+አማርኛ" target="_blank"><button>▶️ ቪዲዮዎችን ክፈት - Open Videos</button></a>
+
+<h3>🎸 የጊታር ትምህርት - Guitar Lesson</h3>
+<iframe width="90%" height="220" style="border-radius:15px" src="https://www.youtube.com/embed?listType=search&list=የጊታር+ትምህርት+አማርኛ" allowfullscreen></iframe>
+<br><a href="https://www.youtube.com/results?search_query=የጊታር+ትምህርት+አማርኛ" target="_blank"><button>▶️ ቪዲዮዎችን ክፈት - Open Videos</button></a>
+
+<h3>🎼 የሙዚቃ መሠረት - Music Basics</h3>
+<iframe width="90%" height="220" style="border-radius:15px" src="https://www.youtube.com/embed?listType=search&list=የሙዚቃ+ትምህርት+አማርኛ+ለጀማሪዎች" allowfullscreen></iframe>
+<br><a href="https://www.youtube.com/results?search_query=የሙዚቃ+ትምህርት+አማርኛ+ለጀማሪዎች" target="_blank"><button>▶️ ቪዲዮዎችን ክፈት - Open Videos</button></a>
+`;
+document.body.appendChild(vbox);
+</script>
+<script>
+let abox=document.createElement('div');
+abox.innerHTML=`
+<hr>
+<h2>🎹 ፒያኖ - Piano</h2>
+<div id="piano"></div>
+
+<h2>🥁 ከበሮ - Drum</h2>
+<button onclick="drum()" style="font-size:50px;border-radius:50%;width:120px;height:120px">🥁</button>
+
+<h2>❓ የሙዚቃ ፈተና - Music Quiz</h2>
+<p>የኢትዮጵያ ባህላዊ መሣሪያ የትኛው ነው?<br>Which is an Ethiopian traditional instrument?</p>
+<button onclick="quiz(true)">🎻 ማሲንቆ - Masenqo</button>
+<button onclick="quiz(false)">🎸 Electric Guitar</button>
+<p id="quizResult"></p>
+
+<h2>💬 የዛሬ ምሳሌ - Today's Proverb</h2>
+<p id="proverb" style="font-size:20px"></p>
+
+<h2>⏱️ ሜትሮኖም - Metronome</h2>
+<button onclick="metro()">▶️ ጀምር / አቁም - Start / Stop</button>
+`;
+document.body.appendChild(abox);
+
+// Piano
+let notes=[261,293,329,349,392,440,493,523];
+let names=['Do','Re','Mi','Fa','Sol','La','Ti','Do'];
+notes.forEach((n,i)=>{
+  let b=document.createElement('button');
+  b.innerText=names[i];
+  b.style.cssText='width:11%;height:90px;background:white;color:black;border:1px solid black';
+  b.onclick=()=>tone(n);
+  document.getElementById('piano').appendChild(b);
+});
+function tone(f){
+  let ctx=new AudioContext(),o=ctx.createOscillator();
+  o.frequency.value=f;o.connect(ctx.destination);o.start();o.stop(ctx.currentTime+0.5);
+}
+
+// Drum
+function drum(){ tone(90); }
+
+// Quiz
+function quiz(ok){
+  document.getElementById('quizResult').innerText=
+  ok?'✅ ትክክል ነው! - Correct!':'❌ ስህተት ነው, እንደገና ሞክር - Wrong, try again';
+}
+
+// Proverb
+let proverbs=[
+'ዝምታ ወርቅ ነው - Silence is gold',
+'ቀስ በቀስ እንቁላል በእግሩ ይሄዳል - Slowly, slowly, an egg walks on its feet',
+'አንድ እጅ አያጨበጭብም - One hand cannot clap',
+'ቡና ጠጡ, ፍቅር ይጨምራል - Drink coffee, love grows'
+];
+document.getElementById('proverb').innerText=proverbs[new Date().getDate()%proverbs.length];
+
+// Metronome
+let m=null;
+function metro(){
+  if(m){clearInterval(m);m=null;}
+  else{m=setInterval(()=>tone(1000),600);}
+}
+</script>
+<script>
+let abox=document.createElement('div');
+abox.innerHTML=`
+<hr>
+<h2>🎹 ፒያኖ - Piano</h2>
+<div id="piano2"></div>
+
+<h2>🥁 ከበሮ - Drum</h2>
+<button id="drumBtn" style="font-size:50px;border-radius:50%;width:120px;height:120px">🥁</button>
+
+<h2>❓ የሙዚቃ ፈተና - Music Quiz</h2>
+<p>የኢትዮጵያ ባህላዊ መሣሪያ የትኛው ነው?<br>Which is an Ethiopian traditional instrument?</p>
+<button id="q1">🎻 ማሲንቆ - Masenqo</button>
+<button id="q2">🎸 Electric Guitar</button>
+<p id="quizResult2" style="font-size:20px;font-weight:bold"></p>
+
+<h2>💬 የዛሬ ምሳሌ - Today's Proverb</h2>
+<p id="proverb2" style="font-size:20px"></p>
+
+<h2>⏱️ ሜትሮኖም - Metronome</h2>
+<button id="metroBtn">▶️ ጀምር / አቁም - Start / Stop</button>
+`;
+document.body.appendChild(abox);
+
+function tone2(f){
+  let ctx=new (window.AudioContext||window.webkitAudioContext)();
+  let o=ctx.createOscillator();
+  o.frequency.value=f;
+  o.connect(ctx.destination);
+  o.start(); o.stop(ctx.currentTime+0.5);
+}
+
+let notes2=[261,293,329,349,392,440,493,523];
+let names2=['Do','Re','Mi','Fa','Sol','La','Ti','Do'];
+notes2.forEach(function(n,i){
+  let b=document.createElement('button');
+  b.innerText=names2[i];
+  b.style.cssText='width:11%;height:90px;background:gold;color:black;font-weight:bold;border:2px solid black;border-radius:8px;margin:2px';
+  b.addEventListener('click',function(){ tone2(n); });
+  document.getElementById('piano2').appendChild(b);
+});
+
+document.getElementById('drumBtn').addEventListener('click',function(){ tone2(90); });
+
+document.getElementById('q1').addEventListener('click',function(){
+  document.getElementById('quizResult2').innerText='✅ ትክክል ነው! - Correct!';
+});
+document.getElementById('q2').addEventListener('click',function(){
+  document.getElementById('quizResult2').innerText='❌ ስህተት ነው - Wrong, try again';
+});
+
+let proverbs2=[
+'ዝምታ ወርቅ ነው - Silence is gold',
+'ቀስ በቀስ እንቁላል በእግሩ ይሄዳል - Slowly, slowly, an egg walks',
+'አንድ እጅ አያጨበጭብም - One hand cannot clap',
+'ቡና ጠጡ, ፍቅር ይጨምራል - Drink coffee, love grows'
+];
+document.getElementById('proverb2').innerText=proverbs2[new Date().getDate()%proverbs2.length];
+
+let m2=null;
+document.getElementById('metroBtn').addEventListener('click',function(){
+  if(m2){clearInterval(m2);m2=null;}
+  else{m2=setInterval(function(){tone2(1000);},600);}
+});
+</script>
+<hr>
+<h2>🎹 አዲስ ፒያኖ - New Piano</h2>
+<h3>🎵 Teddy Afro - Tamolishal Demo</h3>
+
+<button type="button" onclick="playNote(261,this)" style="width:11%;height:100px;background:white;border:2px solid black;font-weight:bold">Do</button>
+<button type="button" onclick="playNote(293,this)" style="width:11%;height:100px;background:white;border:2px solid black;font-weight:bold">Re</button>
+<button type="button" onclick="playNote(329,this)" style="width:11%;height:100px;background:white;border:2px solid black;font-weight:bold">Mi</button>
+<button type="button" onclick="playNote(349,this)" style="width:11%;height:100px;background:white;border:2px solid black;font-weight:bold">Fa</button>
+<button type="button" onclick="playNote(392,this)" style="width:11%;height:100px;background:white;border:2px solid black;font-weight:bold">Sol</button>
+<button type="button" onclick="playNote(440,this)" style="width:11%;height:100px;background:white;border:2px solid black;font-weight:bold">La</button>
+<button type="button" onclick="playNote(493,this)" style="width:11%;height:100px;background:white;border:2px solid black;font-weight:bold">Ti</button>
+<button type="button" onclick="playNote(523,this)" style="width:11%;height:100px;background:white;border:2px solid black;font-weight:bold">Do</button>
+
+<br><br>
+<button type="button" onclick="playDemo()" style="font-size:22px;background:gold;padding:15px;border-radius:15px">▶️ Demo - ታሞልሻል</button>
+
+<br><br>
+<a href="https://www.youtube.com/results?search_query=Teddy+Afro+Tamolishal" target="_blank">
+<button type="button">🎬 እውነተኛውን ዘፈን ክፈት - Open Real Song</button>
+</a>
+
+<script>
+var audioCtx=null;
+function playNote(f,btn){
+  if(!audioCtx){ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); }
+  audioCtx.resume();
+  var o=audioCtx.createOscillator();
+  var g=audioCtx.createGain();
+  o.type='triangle';
+  o.frequency.value=f;
+  g.gain.value=0.3;
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(); o.stop(audioCtx.currentTime+0.6);
+  if(btn){
+    btn.style.background='gold';
+    setTimeout(function(){btn.style.background='white';},250);
+  }
+}
+function playDemo(){
+  var song=[392,440,523,440,392,329,392,440,392,329,293,261,293,329];
+  song.forEach(function(n,i){
+    setTimeout(function(){ playNote(n,null); }, i*450);
+  });
+}
+</script>
+<hr>
+<h2>🎹 ፒያኖ - Piano</h2>
+<h3>🎵 Ephrem Tamiru - Demo</h3>
+
+<button id="k261" onclick="playNote(261,this)" style="width:11%;height:100px;background:white;border:2px solid black;font-weight:bold">Do</button>
+<button id="k293" onclick="playNote(293,this)" style="width:11%;height:100px;background:white;border:2px solid black;font-weight:bold">Re</button>
+<button id="k329" onclick="playNote(329,this)" style="width:11%;height:100px;background:white;border:2px solid black;font-weight:bold">Mi</button>
+<button id="k349" onclick="playNote(349,this)" style="width:11%;height:100px;background:white;border:2px solid black;font-weight:bold">Fa</button>
+<button id="k392" onclick="playNote(392,this)" style="width:11%;height:100px;background:white;border:2px solid black;font-weight:bold">Sol</button>
+<button id="k440" onclick="playNote(440,this)" style="width:11%;height:100px;background:white;border:2px solid black;font-weight:bold">La</button>
+<button id="k493" onclick="playNote(493,this)" style="width:11%;height:100px;background:white;border:2px solid black;font-weight:bold">Ti</button>
+<button id="k523" onclick="playNote(523,this)" style="width:11%;height:100px;background:white;border:2px solid black;font-weight:bold">Do</button>
+
+<br><br>
+<button onclick="playDemoSong()" style="font-size:24px;background:gold;padding:15px 40px;border-radius:15px;font-weight:bold">▶️ Demo</button>
+
+<script>
+var audioCtx=null;
+function playNote(f,btn){
+  if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();}
+  audioCtx.resume();
+  var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+  o.type='triangle'; o.frequency.value=f; g.gain.value=0.3;
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(); o.stop(audioCtx.currentTime+0.6);
+  if(btn){
+    btn.style.background='gold';
+    setTimeout(function(){btn.style.background='white';},300);
+  }
+}
+function playDemoSong(){
+  var song=[329,392,440,392,329,293,329,392,523,493,440,392,440,329,293,261];
+  song.forEach(function(n,i){
+    setTimeout(function(){
+      playNote(n, document.getElementById('k'+n));
+    }, i*500);
+  });
+}
+</script>
+<script>
+var songPlaying=false;
+var oldPlayDemo=playDemoSong;
+playDemoSong=function(){
+  if(songPlaying) return;
+  songPlaying=true;
+  oldPlayDemo();
+  setTimeout(function(){songPlaying=false;},8500);
+};
+
+[261,293,329,349,392,440,493,523].forEach(function(n){
+  document.getElementById('k'+n).addEventListener('click',function(){
+    playDemoSong();
+  });
+});
+</script>
+<hr>
+<div style="text-align:center;padding:20px">
+  <h2>💐 ምስጋና - Dedication</h2>
+  <p style="font-size:19px">
+    ይህን ድህረ ገጽ ለአዩብ፣ ለሳሚራ እና ለሲሳይ አቅርቤአለሁ ❤️<br>
+    I dedicate this website to Ayoub, Samira and Sisay ❤️
+  </p>
+  <p>
+    አመሰግናለሁ ለፍቅራችሁ እና ለድጋፋችሁ<br>
+    Thank you for your love and support
+  </p>
+  <hr>
+  <p style="font-weight:bold">
+    © 2026 አብዱልቃድር ዑመር - Abdulgadir Omar<br>
+    ሁሉም መብቶች የተጠበቁ ናቸው - All Rights Reserved
+  </p>
+</div>
+<hr>
+<div style="text-align:center">
+  <h2>🔍 ጉግል ፈልግ - Google Search</h2>
+  <form action="https://www.google.com/search" method="get" target="_blank">
+    <input type="text" name="q" placeholder="እዚህ ጻፍ - Write here" style="width:70%;font-size:19px;padding:12px;border-radius:25px">
+    <br><br>
+    <button type="submit" style="font-size:20px;background:#4285F4;color:white;padding:12px 35px;border-radius:25px;border:none">🔍 ፈልግ - Search</button>
+  </form>
+</div>
+<hr>
+<div style="text-align:center">
+  <h2>📘 የፌስቡክ ገጼ - My Facebook</h2>
+  <p>አብዱልቃድር ዑመር - Abdulgadir Omar</p>
+  <a href="https://www.facebook.com/share/1QXpbXJpyr/" target="_blank">
+    <button style="font-size:22px;background:#1877F2;color:white;padding:15px 35px;border-radius:25px;border:none;font-weight:bold">
+      📘 Facebook - ክፈት / Open
+    </button>
+  </a>
+</div>
+<script>
+// أمهرية وإنجليزي بس
+document.querySelectorAll('button').forEach(function(b){
+  if(b.innerText=='عربي') b.style.display='none';
+});
+
+let myWelcome=
+'🌍 እንኳን ወደ Africano በደህና መጣህ አብደልቃደር ኦመር<br>'+
+'🌍 Welcome to Africano, Abdelqader Omar';
+
+document.getElementById('welcome').innerHTML=myWelcome;
+document.getElementById('hello').innerHTML=myWelcome;
+
+function setLang(l){
+  let t={
+    am:'🌍 እንኳን ወደ Africano በደህና መጣህ አብደልቃደር ኦመር',
+    en:'🌍 Welcome to Africano, Abdelqader Omar'
+  };
+  document.getElementById('welcome').innerText=t[l];
+  document.getElementById('hello').innerText=t[l];
+}
+</script>
+<script>
+// حفظ النقاط
+s = parseInt(localStorage.getItem('africano_score')) || 0;
+document.getElementById('score').innerText = s;
+
+function playGame(){
+  s += 10;
+  localStorage.setItem('africano_score', s);
+  document.getElementById('score').innerText = s;
+  if(s == 100) alert('🎉 እንኳን ደስ አለህ! 100 ነጥብ ደርሰሃል\n🎉 Congratulations! You reached 100 points');
+}
+</script>
+<script>
+// 2- تحية حسب الوقت + 5- عداد زيارات
+let hour = new Date().getHours();
+let greetAm, greetEn;
+
+if(hour < 12){
+  greetAm = '☀️ እንደምን አደርክ አብደልቃደር ኦመር';
+  greetEn = '☀️ Good morning, Abdelqader Omar';
+} else if(hour < 18){
+  greetAm = '🌤️ እንደምን ዋልክ አብደልቃደር ኦመር';
+  greetEn = '🌤️ Good afternoon, Abdelqader Omar';
+} else {
+  greetAm = '🌙 እንደምን አመሸህ አብደልቃደር ኦመር';
+  greetEn = '🌙 Good evening, Abdelqader Omar';
+}
+
+let visits = parseInt(localStorage.getItem('africano_visits')) || 0;
+visits += 1;
+localStorage.setItem('africano_visits', visits);
+
+let box = document.createElement('div');
+box.innerHTML = `
+<hr>
+<h2>${greetAm}</h2>
+<h2>${greetEn}</h2>
+<h3>👀 ${visits} ጊዜ ጎብኝተሃል</h3>
+<h3>👀 You visited ${visits} times</h3>
+`;
+document.body.appendChild(box);
+</script>
+
+<hr>
+<h2>📅 ቀን</h2>
+<p id="dateAr"></p>
+<p id="dateAm"></p>
+
+<h2>🎲 የዛሬ ቃል</h2>
+<p id="word" style="font-size:24px"></p>
+<button onclick="newWord()">ሌላ ቃል 🔄</button>
+
+<h2>🔢 ቁጥሮች</h2>
+
+
+<script>
+// ===== إضافات Africano 2 =====
+let box2=document.createElement('div');
+box2.innerHTML=`
+<hr>
+<h2>📅 التاريخ</h2>
+<p id="dateAr"></p>
+<p id="dateAm"></p>
+
+<h2>🎲 كلمة اليوم</h2>
+<p id="word" style="font-size:24px"></p>
+<button onclick="newWord()">كلمة تانية 🔄</button>
+
+<h2>🔢 الأرقام بالأمهرية</h2>
+<p style="font-size:20px;line-height:1.8">
+1 - አንድ - واحد<br>
+2 - ሁለት - اتنين<br>
+3 - ሦስት - تلاتة<br>
+4 - አራት - أربعة<br>
+5 - አምስት - خمسة<br>
+6 - ስድስት - ستة<br>
+7 - ሰባት - سبعة<br>
+8 - ስምንት - تمانية<br>
+9 - ዘጠኝ - تسعة<br>
+10 - አሥር - عشرة
+</p>
+`;
+document.body.appendChild(box2);
+
+// التاريخ
+let d=new Date();
+document.getElementById('dateAr').innerText=
+d.toLocaleDateString('ar-SD',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+let days=['እሑድ','ሰኞ','ማክሰኞ','ረቡዕ','ሐሙስ','አርብ','ቅዳሜ'];
+document.getElementById('dateAm').innerText=
+days[d.getDay()]+' - '+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
+
+// كلمة اليوم
+let words=[
+['ሰላም','سلام'],
+['አመሰግናለሁ','شكراً'],
+['ደህና ነኝ','أنا كويس'],
+['ይቅርታ','معليش / عفواً'],
+['ሀገር','بلد'],
+['ፀሐይ','شمس'],
+['ዐይን','عين'],
+['ጸሎት','صلاة']
+];
+function newWord(){
+  let w=words[Math.floor(Math.random()*words.length)];
+  document.getElementById('word').innerText=w[0]+' = '+w[1];
+}
+newWord();
+
+// زر الرجوع لفوق
+let topBtn=document.createElement('button');
+topBtn.innerText='⬆️ ወደ ላይ';
+topBtn.style='position:fixed;bottom:20px;left:20px;font-size:18px;padding:10px 15px;border-radius:30px;z-index:999';
+topBtn.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+document.body.appendChild(topBtn);
+</script>
+<script>
+// ===== የAfricano ረዳት =====
+let box3=document.createElement('div');
+box3.innerHTML=`
+<hr>
+<h2>🤖 ስለ እኔ ጠይቅ</h2>
+<p>እንኳን ወደ Africano በደህና መጣችሁ 🌍</p>
+<input id="q" placeholder="ጥያቄህን እዚህ ጻፍ..." style="width:80%;padding:10px;font-size:18px">
+<br><br>
+<button onclick="askAI()" style="font-size:18px;padding:10px 20px">ጠይቅ 🤖</button>
+<p id="ans" style="font-size:20px;line-height:1.8"></p>
+`;
+document.body.appendChild(box3);
+
+
+  let q=document.getElementById('q').value;
+  let a='ስለ ስሜ፣ ከየት እንደሆንኩ፣ ስለ ሥራዬ ወይም ስለ ስልክ ቁጥሬ ጠይቀኝ 😄';
+
+  if(q.includes('ሰላም')||q.includes('سلام')||q.includes('مرحب'))
+    a='ሰላም 👋 እንኳን ወደ Africano በደህና መጣችሁ 🌍 እኔ አብደልቃደር ኦመር ነኝ';
+
+  else if(q.includes('ስም')||q.includes('ማን')||q.includes('اسم')||q.includes('منو'))
+    a='እኔ አብደልቃደር ኦመር ነኝ';
+
+  else if(q.includes('ከየት')||q.includes('ሱዳን')||q.includes('وين')||q.includes('سودان'))
+    a='እኔ ከሱዳን ነኝ፣ ካርቱም ባህሪ፣ አልሳምራብ 🇸🇩';
+
+  else if(q.includes('ሥራ')||q.includes('ፕሮግራም')||q.includes('شغل')||q.includes('برمج'))
+    a='እኔ ፕሮግራመር እና የሶፍትዌር ገንቢ ነኝ 💻 HTML፣ ጃቫ እና ፓይተን እሠራለሁ። የድረ ገጽ እና የአንድሮይድ መተግበሪያዎችን እሠራለሁ፣ አማርኛም እማራለሁ';
+
+  else if(q.includes('ስልክ')||q.includes('ቁጥር')||q.includes('تلفون')||q.includes('رقم'))
+    a='የስልክ ቁጥሬ 0960150146 ነው 📞';
+
+  else if(q.includes('Africano')||q.includes('ድረ ገጽ')||q.includes('موقع'))
+    a='ይህ ድረ ገጼ Africano ነው 🌍 እንኳን በደህና መጣችሁ';
+
+  document.getElementById('ans').innerText=a;
+}
+</script>
+<script>
+let aiBox=document.createElement('div');
+aiBox.innerHTML='<hr><h2>🤖 ስለ እኔ ጠይቅ</h2><p>እንኳን ወደ Africano በደህና መጣችሁ 🌍</p><input id="qq" placeholder="ጥያቄህን እዚህ ጻፍ..." style="width:80%;padding:10px;font-size:18px"><br><br><button onclick="askMe()" style="font-size:18px;padding:10px 20px">ጠይቅ 🤖</button><p id="aa" style="font-size:20px;line-height:1.8"></p>';
+document.body.appendChild(aiBox);
+function askMe(){
+document.getElementById('aa').innerText='እኔ አብደልቃደር ኦመር ነኝ። ከሱዳን፣ ካርቱም ባህሪ፣ አልሳምራብ ነኝ 🇸🇩 ፕሮግራመር እና የሶፍትዌር ገንቢ ነኝ 💻 HTML፣ ጃቫ እና ፓይተን እሠራለሁ። የድረ ገጽ እና የአንድሮይድ መተግበሪያዎችን እሠራለሁ። የስልክ ቁጥሬ 0960150146 ነው 📞';
+}
+</script>
